@@ -23,7 +23,7 @@
 Name:    dbus
 Epoch:   1
 Version: 1.12.20
-Release: 10%{?dist}
+Release: 10%{?dist}.1
 Summary: D-BUS message bus
 
 # The effective license of the majority of the package, including the shared
@@ -57,6 +57,10 @@ Patch3: dbus-1.12.20-CVE-2022-42012.patch
 Patch4: dbus-1.12.20-CVE-2023-34969.patch
 # https://redhat.atlassian.net/browse/RHEL-32117
 Patch5: dbus-1.12.20-fix-SAST-warnings.patch
+# https://redhat.atlassian.net/browse/RHEL-326052
+# https://gitlab.freedesktop.org/dbus/dbus/-/commit/e51f2043bd10994aaf11a95d077f4e13d7d4cb3c
+# https://gitlab.freedesktop.org/dbus/dbus/-/commit/b786a725a9e200416432a0d3f8ce3b01e8f1343c
+Patch6: dbus-1.12.20-CVE-2026-143951.patch
 
 BuildRequires: autoconf-archive
 BuildRequires: libtool
@@ -469,6 +473,9 @@ systemctl --no-reload --global preset dbus-daemon.service &>/dev/null || :
 
 
 %changelog
+* Wed Dec 09 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1:1.12.20-10.1
+- CVE-2026-143951 dbus: dbus: privilege escalation via forged replies in libdbus (RHEL-326052)
+
 * Fri Jul 24 2026 David King <dking@redhat.com> - 1:1.12.20-10
 - Fix some SAST warnings (RHEL-32117)
 
