@@ -19,7 +19,7 @@
 Name:    dbus
 Epoch:   1
 Version: 1.12.8
-Release: 28%{?dist}
+Release: 29%{?dist}
 Summary: D-BUS message bus
 
 Group:   System Environment/Libraries
@@ -51,6 +51,10 @@ Patch6: dbus-1.20.8-CVE-2022-42012.patch
 Patch7: dbus-1.12.8-fix-CVE-2023-34969.patch
 # https://issues.redhat.com/browse/RHEL-65330
 Patch8: dbus-1.12.8-fix-crash-on-config-reload.patch
+# https://issues.redhat.com/browse/RHEL-326041
+# https://gitlab.freedesktop.org/dbus/dbus/-/commit/e51f2043bd10994aaf11a95d077f4e13d7d4cb3c
+# https://gitlab.freedesktop.org/dbus/dbus/-/commit/b786a725a9e200416432a0d3f8ce3b01e8f1343c
+Patch9: dbus-1.12.8-fix-CVE-2026-143951.patch
 
 BuildRequires: autoconf-archive
 BuildRequires: libtool
@@ -425,6 +429,9 @@ popd
 %{_includedir}/*
 
 %changelog
+* Wed Dec 09 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 1:1.12.8-29
+- CVE-2026-143951 dbus: dbus: privilege escalation via forged replies in libdbus (RHEL-326041)
+
 * Wed Dec 10 2025 David King <dking@redhat.com> - 1:1.12.8-28
 - Fix SSH forwarding with csh (RHEL-4156)
 
